@@ -1,4 +1,4 @@
-import {fieldsFor,assess} from './engine.js';
+import {fieldsFor,assess} from './engine.js?v=20261227-kapsali-clean-chart';
 export function compareReports(first,second,shop,rules){
  if(first.vessel!==second.vessel)throw Error('Comparison requires reports from the same vessel.');
  const firstAssessment=assess(first,shop,rules),secondAssessment=assess(second,shop,rules);

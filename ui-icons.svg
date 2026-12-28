@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="bulk-carrier" viewBox="0 0 24 24"><path d="M2 14h20l-4 6H6l-4-6ZM5 14V8h4v6M11 14V9h4v5M17 14V6h4v8M18 6V3h2M4 23h16"/></symbol>
+  <symbol id="tanker" viewBox="0 0 24 24"><path d="M2 14h20l-4 6H6l-4-6ZM4 14V9h12v5M4 11h12M7 9V7m5 2V7M17 14V5h4v9M18 5V2h2M4 23h16"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
   <symbol id="vessel" viewBox="0 0 24 24"><path d="M2.5 14.5h19l-3 5h-12l-4-5Z"/><path d="M5.5 14.5v-4h4v4m1.5 0v-4h4v4m2 0v-8h4v8M18 6.5v-2h2M6.5 22h12"/></symbol>
   <symbol id="switch" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
   <symbol id="overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>

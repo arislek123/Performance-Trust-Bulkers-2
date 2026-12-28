@@ -1,5 +1,5 @@
-import {exportChartExcel} from './chart-data.js';
-import {prepareDownload} from './downloads.js';
+import {exportChartExcel} from './chart-data.js?v=20261227-kapsali-clean-chart';
+import {prepareDownload} from './downloads.js?v=20261227-kapsali-clean-chart';
 export const BASE = {x:0,y:0,w:560,h:240};
 export const MAX_ZOOM = 20;
 export function constrainBox(box,base=BASE){
@@ -20,7 +20,7 @@ export async function toggleViewerFullscreen(dialog,doc=globalThis.document){
 }
 export function setupChartViewer(){
  const dialog=document.createElement('dialog');dialog.className='chart-dialog';
- dialog.innerHTML=`<div class="viewer-head"><div><div class="eyebrow">TRUSTBULKERS · CHART EXPLORER</div><h2 id="viewerTitle">Performance chart</h2></div><button class="ghost" data-view="close" aria-label="Close chart">Close ×</button></div><div class="viewer-toolbar"><div class="viewer-zoom"><button class="ghost" data-view="minus" aria-label="Zoom out">−</button><input id="zoomRange" type="range" min="100" max="2000" step="25" value="100" aria-label="Chart zoom percentage"><button class="ghost" data-view="plus" aria-label="Zoom in">+</button><output id="zoomLevel">100%</output><button class="ghost" data-view="reset">Reset view</button></div><div><button class="ghost" data-view="full" aria-pressed="false">Fullscreen</button> <button class="ghost" data-view="save">Download Excel</button></div></div><div class="viewer-canvas"></div><div class="viewer-download" role="status" hidden></div><div class="viewer-foot"><span>Scroll to zoom · Drag to pan</span><span>Esc to close</span></div>`;
+ dialog.innerHTML=`<div class="viewer-head"><div><div class="eyebrow">CENTROFIN · CHART EXPLORER</div><h2 id="viewerTitle">Performance chart</h2></div><button class="ghost" data-view="close" aria-label="Close chart">Close ×</button></div><div class="viewer-toolbar"><div class="viewer-zoom"><button class="ghost" data-view="minus" aria-label="Zoom out">−</button><input id="zoomRange" type="range" min="100" max="2000" step="25" value="100" aria-label="Chart zoom percentage"><button class="ghost" data-view="plus" aria-label="Zoom in">+</button><output id="zoomLevel">100%</output><button class="ghost" data-view="reset">Reset view</button></div><div><button class="ghost" data-view="full" aria-pressed="false">Fullscreen</button> <button class="ghost" data-view="save">Download Excel</button></div></div><div class="viewer-canvas"></div><div class="viewer-download" role="status" hidden></div><div class="viewer-foot"><span>Scroll to zoom · Drag to pan</span><span>Esc to close</span></div>`;
  dialog.setAttribute('aria-labelledby','viewerTitle');document.body.append(dialog);
  const canvas=dialog.querySelector('.viewer-canvas'),range=dialog.querySelector('#zoomRange'),level=dialog.querySelector('#zoomLevel');
  let excelDownload=null;

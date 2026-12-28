@@ -1,4 +1,4 @@
-import {nativeChartSeries,addNativeChart} from './excel-native-chart.js';
+import {nativeChartSeries,addNativeChart} from './excel-native-chart.js?v=20261227-kapsali-clean-chart';
 const escapeXML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decodeXML=s=>s.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
 export const chartMetadata=model=>'<metadata data-chart-data="1">'+escapeXML(JSON.stringify(model))+'</metadata>';
@@ -12,7 +12,7 @@ export function readChartData(source){
 }
 export function chartWorkbook(model,XLSX){
  const wb=XLSX.utils.book_new();
- const overview=XLSX.utils.aoa_to_sheet([['TRUSTBULKERS PERFORMANCE TOOL']]);overview['A28']={t:'s',v:'Edit values in Chart data to update the chart.'};overview['!ref']='A1:N28';overview['!cols']=Array.from({length:14},()=>({wch:10}));XLSX.utils.book_append_sheet(wb,overview,'Chart');
+ const overview=XLSX.utils.aoa_to_sheet([['Centrofin Performance Tool']]);overview['A28']={t:'s',v:'Edit values in Chart data to update the chart.'};overview['!ref']='A1:N28';overview['!cols']=Array.from({length:14},()=>({wch:10}));XLSX.utils.book_append_sheet(wb,overview,'Chart');
  const rows=[['Series','Type',model.xLabel,model.yLabel,'Point'],...nativeChartSeries(model).flatMap(s=>s.points.map(p=>[s.name,s.kind,p.x,p.y,p.label||'']))];
  const data=XLSX.utils.aoa_to_sheet(rows);data['!cols']=[{wch:31},{wch:17},{wch:24},{wch:31},{wch:36}];data['!autofilter']={ref:data['!ref']};
  XLSX.utils.book_append_sheet(wb,data,'Chart data');
@@ -26,5 +26,5 @@ export function exportChartExcel(source,XLSX=globalThis.XLSX){
  if(!XLSX?.utils||!XLSX.write)throw Error('Excel export is unavailable. Refresh the page and try again.');
  const model=readChartData(source),workbook=chartWorkbook(model,XLSX);
  const bytes=addNativeChart(XLSX.write(workbook,{type:'array',bookType:'xlsx',compression:true}),model,XLSX);
- return {blob:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename:'TRUSTBULKERS_'+model.title.replace(/[^a-zA-Z0-9]+/g,'_')+'.xlsx'};
+ return {blob:new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),filename:'Centrofin_'+model.title.replace(/[^a-zA-Z0-9]+/g,'_')+'.xlsx'};
 }
