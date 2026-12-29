@@ -1,6 +1,6 @@
-import {applyManLimits,policyRules,cylinderEvidence,engineMatches} from './man-limits.js?v=20261227-kapsali-clean-chart';
-import {profiles,normalizeVessel} from './fleet.js?v=20261227-kapsali-clean-chart';
-import {monitoringDefaults} from './extended-checks.js?v=20261227-kapsali-clean-chart';
+import {applyManLimits,policyRules,cylinderEvidence,engineMatches} from './man-limits.js?v=20261229-duke-ii';
+import {profiles,normalizeVessel,matchesVessel} from './fleet.js?v=20261229-duke-ii';
+import {monitoringDefaults} from './extended-checks.js?v=20261229-duke-ii';
 export const fields = [
  ['pi','Average Pi','bar',null,23],['pmax','Average Pmax','bar',null,24],['pcomp','Average Pcomp','bar',null,26],['egt','Average exhaust temperature','°C',null,31],
  ['rpm','Engine speed','rpm','I17'],['fuelIndex','Fuel index ECU','%','K17'],['sfoc','Effective fuel consumption','g/kWh','E21'],['scavPressure','Scavenge pressure','bar','V37'],['scavTemp','Scavenge temperature','°C','A52'],['tcSpeed','Turbocharger speed','rpm','N46'],['filterDrop','Air filter pressure drop','mmWC','R46'],['coolerDrop','Air cooler pressure drop','mmWC','T46'],['cwIn','Cooling water inlet','°C','A46'],['cwOut','Cooling water outlet','°C','B46'],['lo','System lubricating oil pressure','bar','J50'],['airBefore','Air before filters','°C','B58'],['airIn','Air cooler inlet','°C','D58'],['airOut','Air cooler outlet','°C','G58'],['exhIn','Turbine exhaust inlet','°C','F38'],['exhOut','Turbine exhaust outlet','°C','H38'],['backPressure','Exhaust back pressure','mmWC','L46']
@@ -32,7 +32,7 @@ export function loadPercent(cells,profile){const value=number(cells[profile.head
 export function powerLoadPercent(cells,profile){const power=profile.effectivePowerCell?number(cells[profile.effectivePowerCell]):null,mcr=profile.mcrCell?number(cells[profile.mcrCell]):profile.mcrKW;return power!==null&&mcr>0?power/mcr*100:null;}
 export function extract(cells,context={},profile=profiles.RUBY,sheetName=profile.sheet){
  const h=profile.headers,vessel=normalizeVessel(cells[h.vessel_name]);
- if(vessel!==profile.id)throw Error('This profile accepts '+profile.id+' reports only. Vessel at '+h.vessel_name+': '+(vessel||'missing'));
+ if(!matchesVessel(cells[h.vessel_name],profile))throw Error('This profile accepts '+profile.id+' reports only. Vessel at '+h.vessel_name+': '+(vessel||'missing'));
  if(number(cells[profile.cylinderCountCell])!==profile.columns.length||!String(cells['A'+profile.rows.pmax]||'').includes('Pmax')||!String(cells['A'+profile.rows.pcomp]||'').includes('Pcomp'))throw Error('The workbook layout does not match the '+profile.id+' profile.');
  const result={context:{...profile.defaultContext,...context},profile,vessel:profile.id,engine:String(cells[h.engine_type]??'').trim()||'Not stated',date:cells[h.test_date],load:loadPercent(cells,profile),cells,sheetName,values:{},cylinders:{},warnings:[...profile.warnings]};
  const note=engineLabelNote(cells[h.engine_type],profile);if(note)result.warnings.push(note);
@@ -44,7 +44,7 @@ export function extract(cells,context={},profile=profiles.RUBY,sheetName=profile
 
  for(const [id,label,unit,cell,row] of fieldsFor(profile)){
   if(row){const vals=profile.columns.map(c=>number(cells[c+row]));result.cylinders[id]=vals;result.values[id]=mean(vals);const cacheCol='W',cached=number(cells[cacheCol+row]);if(cached===null||result.values[id]!==null&&Math.abs(cached-result.values[id])>0.05)result.warnings.push(label+': recalculated from '+vals.length+' cylinders; cached '+cacheCol+row+' is '+String(cells[cacheCol+row]??'blank')+'.');}
-  else{result.values[id]=number(cell?cells[cell]:null);if(profile.id==='RUBY'&&id==='loTemp'&&!/inlet[\s\S]*engine|engine[\s\S]*inlet/i.test(String(cells.J56||''))){result.values[id]=null;result.warnings.push('System oil inlet temperature: source label not confirmed.');}}
+  else{const raw=number(cell?cells[cell]:null);result.values[id]=raw===null?null:raw*(profile.fieldScales?.[id]??1);if(profile.id==='RUBY'&&id==='loTemp'&&!/inlet[\s\S]*engine|engine[\s\S]*inlet/i.test(String(cells.J56||''))){result.values[id]=null;result.warnings.push('System oil inlet temperature: source label not confirmed.');}}
  }
  for(const id of ['tcOil','tcOil2'])if(profile.fields[id]&&profile.fields[id]===profile.fields.lo){result.values[id]=null;result.warnings.push('T/C oil pressure: '+profile.fields[id]+' also maps system-oil pressure; separate T/C reading not identified.');}
  for(const id of ['pi','pmax','pcomp','egt'])if(!result.cylinders[id])result.cylinders[id]=profile.columns.map(()=>null);

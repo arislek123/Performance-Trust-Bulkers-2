@@ -1,4 +1,4 @@
-import {chartMetadata} from './chart-data.js?v=20261227-kapsali-clean-chart';
+import {chartMetadata} from './chart-data.js?v=20261229-duke-ii';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=1)=>n===null||n===undefined?'—':Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
 export function chart(points,actual,label,unit,{series=null,limits=null,cylinder=false,sequence=null,measurements=[],referenceLabel=null,seriesLabel=null,cylinderCount=null}={}){

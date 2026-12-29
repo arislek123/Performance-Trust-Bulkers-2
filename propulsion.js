@@ -1,6 +1,6 @@
-import {hasEngineLoad,engineLoadChart,engineLoadSummary} from './engine-load.js?v=20261227-kapsali-clean-chart';
-export {hasEngineLoad,engineLoadSummary} from './engine-load.js?v=20261227-kapsali-clean-chart';
-import {chartMetadata} from './chart-data.js?v=20261227-kapsali-clean-chart';
+import {hasEngineLoad,engineLoadChart,engineLoadSummary} from './engine-load.js?v=20261229-duke-ii';
+export {hasEngineLoad,engineLoadSummary} from './engine-load.js?v=20261229-duke-ii';
+import {chartMetadata} from './chart-data.js?v=20261229-duke-ii';
 export let leadVesselReference=null;
 export function installLeadReference(data){
  if(!data||!Array.isArray(data.points)||data.points.length<2)throw Error('Trial reference data is unavailable.');
@@ -22,7 +22,7 @@ const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const num=v=>{if(v===null||v===undefined||v==='')return null;const s=String(v).trim().replace(',','.');return /^[+]?(?:\d+\.?\d*|\.\d+)$/.test(s)&&positive(Number(s))?Number(s):null;};
 const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(n,d=0)=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(n,d=0)=>n===null||n===undefined||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('en-GB',{maximumFractionDigits:d,minimumFractionDigits:d});
 
 // Read labelled report cells; never infer power from engine load or SFOC.
 export function propulsionPoint(report){

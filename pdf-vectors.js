@@ -1,4 +1,4 @@
-import {readChartData} from './chart-data.js?v=20261227-kapsali-clean-chart';
+import {readChartData} from './chart-data.js?v=20261229-duke-ii';
 const rgb=hex=>{const h=/^#[0-9a-f]{6}$/i.test(hex||'')?hex:'#73828b';return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));};
 const text=s=>String(s??'').replace(/[\u2010-\u2015−]/g,'-').replace(/Δ/g,'Delta ').replace(/≤/g,'<=').replace(/≥/g,'>=');
 // Draw directly into PDF: no SVG image loading, blob-image CSP dependency,

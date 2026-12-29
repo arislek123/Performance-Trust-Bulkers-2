@@ -1,4 +1,4 @@
-import {conciseRule} from './status-view.js?v=20261227-kapsali-clean-chart';
+import {conciseRule} from './status-view.js?v=20261229-duke-ii';
 export function shortComment(row){
  if(row.guidanceSummary)return conciseRule(row.guidanceSummary);
  if(row.status==='Missing input')return 'Measurement missing.';

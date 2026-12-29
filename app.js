@@ -1,18 +1,18 @@
-import {screeningExplanation} from './reference-screen.js?v=20261227-kapsali-clean-chart';
-import {statusInfo,isAlarm,reviewExplanation,colorStatusWorkbook} from './status-view.js?v=20261227-kapsali-clean-chart';
-import {fleetSections,fleetSelectionHTML,tankersEmptyHTML,profileFleetSection,sectionProfiles} from './fleet-sections.js?v=20261227-kapsali-clean-chart';
-import {prepareDownload} from './downloads.js?v=20261227-kapsali-clean-chart';
-import {mountPropulsion,propulsionPoint,propulsionSourceHTML,propulsionReference,propulsionChart,propulsionSummary,hasEngineLoad,propulsionEngineLoadChart,engineLoadSummary} from './propulsion.js?v=20261227-kapsali-clean-chart';
-import {icon} from './ui-icons.js?v=20261227-kapsali-clean-chart';
-import {shortComment,measuredLine,cylinderComment} from './comment-text.js?v=20261227-kapsali-clean-chart';
-import {manSources as sources,documentedLimits} from './man-limits.js?v=20261227-kapsali-clean-chart';
-import {chart} from './charts.js?v=20261227-kapsali-clean-chart';
-import {compareReports} from './compare.js?v=20261227-kapsali-clean-chart';
-import {buildPDF} from './pdf-report.js?v=20261227-kapsali-clean-chart';
-import {setupChartViewer} from './zoom.js?v=20261227-kapsali-clean-chart';
-import {setupVesselPicker} from './vessel-picker.js?v=20261227-kapsali-clean-chart';
-import {extract as extractEngine,assess,fieldsFor,referenceKey,profileDefaults,resolveRules,number,cylinderLabel,engineLabelNote,loadPercent,powerLoadPercent} from './engine.js?v=20261227-kapsali-clean-chart';
-import {profiles,loadFleet,saveFleet,selectWorkbook,reportKey} from './fleet.js?v=20261227-kapsali-clean-chart';
+import {screeningExplanation} from './reference-screen.js?v=20261229-duke-ii';
+import {statusInfo,isAlarm,reviewExplanation,colorStatusWorkbook} from './status-view.js?v=20261229-duke-ii';
+import {fleetSections,fleetSelectionHTML,tankersEmptyHTML,profileFleetSection,sectionProfiles} from './fleet-sections.js?v=20261229-duke-ii';
+import {prepareDownload} from './downloads.js?v=20261229-duke-ii';
+import {mountPropulsion,propulsionPoint,propulsionSourceHTML,propulsionReference,propulsionChart,propulsionSummary,hasEngineLoad,propulsionEngineLoadChart,engineLoadSummary} from './propulsion.js?v=20261229-duke-ii';
+import {icon} from './ui-icons.js?v=20261229-duke-ii';
+import {shortComment,measuredLine,cylinderComment} from './comment-text.js?v=20261229-duke-ii';
+import {manSources as sources,documentedLimits} from './man-limits.js?v=20261229-duke-ii';
+import {chart} from './charts.js?v=20261229-duke-ii';
+import {compareReports} from './compare.js?v=20261229-duke-ii';
+import {buildPDF} from './pdf-report.js?v=20261229-duke-ii';
+import {setupChartViewer} from './zoom.js?v=20261229-duke-ii';
+import {setupVesselPicker} from './vessel-picker.js?v=20261229-duke-ii';
+import {extract as extractEngine,assess,fieldsFor,referenceKey,profileDefaults,resolveRules,number,cylinderLabel,engineLabelNote,loadPercent,powerLoadPercent} from './engine.js?v=20261229-duke-ii';
+import {profiles,loadFleet,saveFleet,selectWorkbook,reportKey} from './fleet.js?v=20261229-duke-ii';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const emptyHTML=$('content').innerHTML;
@@ -142,7 +142,7 @@ async function exportPDF(){
  try{if(!window.jspdf?.jsPDF)throw Error('PDF library is unavailable. Reload the page and try again.');const charts=a.rows.map(x=>({title:x.label,subtitle:`Measured ${fmt(x.actual)} ${x.unit} · Shop test ${fmt(x.reference)} ${x.unit} at ${a.refLoad}% · ${x.status}`,svg:curve(x.id,r)}));
  charts.push(...cylinderIds().map(id=>({title:cylinderLabel(id)+' by cylinder',subtitle:'Cylinder mean and configured deviation limits',svg:cylChart(id,r)})),{title:'Pmax and Pcomp by cylinder',subtitle:'Pmax in green · Pcomp in blue',svg:pressureChart(r)},{title:'Pressure rise by cylinder',subtitle:'Pmax − Pcomp',svg:chart([],null,'Pressure rise','bar',{series:r.cylinders.pmax.map((v,i)=>[i+1,v===null||r.cylinders.pcomp[i]===null?null:v-r.cylinders.pcomp[i]]).filter(p=>p[1]!==null),cylinder:true,cylinderCount:profile.columns.length,limits:[rules.riseMax]})});
  const propulsionRef=propulsionReference(profile.id);if(propulsionRef)charts.push(...['rpm','speed'].map(axis=>{const reference=propulsionReference(profile.id,axis);return {title:axis==='rpm'?'Power–RPM':'P–V · Speed–Power',subtitle:propulsionSummary(reference,axis)+(reference.conversionNote?' · '+reference.conversionNote:'')+' · '+(reference.notes||[]).join(' '),svg:propulsionChart({reference,point:propulsionPoint(r),axis,width:560,height:240})}}));
- if(hasEngineLoad(profile))charts.push({title:'Engine load diagram · KAPSALI',subtitle:engineLoadSummary(profile)+' · Rating '+fmt(profile.referenceMcrKW)+' kW / '+fmt(profile.mcrRpm,1)+' rpm. ENG-004: '+fmt(r.values.rpm,1)+' rpm / '+fmt(propulsionPoint(r).power)+' kW. Grey: MAN reference; green squares: trials; blue: report. Standard A = M; installation-specific approval pending.',svg:propulsionEngineLoadChart({profile,reference:propulsionRef,point:propulsionPoint(r),width:560,height:240})});
+ if(hasEngineLoad(profile))charts.push({title:'Engine load diagram · '+profile.id,subtitle:engineLoadSummary(profile)+' · Rating '+fmt(profile.referenceMcrKW)+' kW / '+fmt(profile.mcrRpm,1)+' rpm. ENG-004: '+fmt(r.values.rpm,1)+' rpm / '+fmt(propulsionPoint(r).power)+' kW. Grey: MAN reference; green squares: trials; blue: report. Standard A = M assumed; installed diagram not supplied.',svg:propulsionEngineLoadChart({profile,reference:propulsionRef,point:propulsionPoint(r),width:560,height:240})});
  let selected=null,comparisonCharts=[];if(includeComparisonPDF&&comparison){selected={...compareReports(comparison.first,comparison.second,shop,rules),firstDate:comparison.firstDate,secondDate:comparison.secondDate};comparisonCharts=[...selected.rows.map(x=>({title:x.label+' comparison',subtitle:`A: ${selected.firstDate} (${fmt(selected.first.load,2)}%) in blue · B: ${selected.secondDate} (${fmt(selected.second.load,2)}%) in amber · ST in green`,svg:compareCurve(x.id,selected),comparison:true})),...cylinderIds().map(id=>({title:cylinderLabel(id)+' cylinder comparison',subtitle:'A in green · B in blue',svg:compareCylinder(id,selected),comparison:true}))];}
  const doc=await buildPDF({jsPDF:window.jspdf.jsPDF,report:r,assessment:a,reportDate:date(r.date),fileName:raw.name,comment:draft(r,a),charts,comparison:selected,comparisonCharts,progress:(n,total)=>{button.textContent=`PDF ${n}/${total}`}});pdfDownload?.dispose();pdfDownload=prepareDownload(doc.output('blob'),r.vessel.replace(/ /g,'_')+'_Performance_'+date(r.date)+'.pdf');$('message').innerHTML='<div class="notice info download-ready"><span>PDF ready'+(selected?' · selected comparison included':'')+'</span><a href="'+pdfDownload.url+'" download="'+esc(pdfDownload.filename)+'">Download PDF ↓</a></div>';pdfDownload.start();
  }catch(e){message('PDF export failed: '+e.message,'error')}finally{pdfBusy=false;syncFleetControls();button.disabled=!reports.length;button.textContent='PDF report ↓'}

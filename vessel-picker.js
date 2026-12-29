@@ -1,4 +1,4 @@
-import {icon} from './ui-icons.js?v=20261227-kapsali-clean-chart';
+import {icon} from './ui-icons.js?v=20261229-duke-ii';
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function vesselMatches(profile,query){const terms=String(query).trim().toUpperCase().split(/\s+/).filter(Boolean),text=[profile.id,profile.engine,profile.family].join(' ').toUpperCase();return terms.every(term=>text.includes(term));}
 export function setupVesselPicker({profiles,getSelected,onSelect,isBusy=()=>false,getProfiles=()=>profiles}){

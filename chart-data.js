@@ -1,4 +1,4 @@
-import {nativeChartSeries,addNativeChart} from './excel-native-chart.js?v=20261227-kapsali-clean-chart';
+import {nativeChartSeries,addNativeChart} from './excel-native-chart.js?v=20261229-duke-ii';
 const escapeXML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const decodeXML=s=>s.replace(/&(?:amp|lt|gt|quot|#39);/g,s=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"}[s]));
 export const chartMetadata=model=>'<metadata data-chart-data="1">'+escapeXML(JSON.stringify(model))+'</metadata>';

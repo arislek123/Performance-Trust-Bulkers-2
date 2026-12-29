@@ -1,8 +1,9 @@
-import {profiles} from './fleet-data.js?v=20261227-kapsali-clean-chart';
-import {migrateFleetRules} from './man-limits.js?v=20261227-kapsali-clean-chart';
+import {profiles} from './fleet-data.js?v=20261229-duke-ii';
+import {migrateFleetRules} from './man-limits.js?v=20261229-duke-ii';
 export {profiles};
 export function normalizeVessel(value){return String(value??'').toUpperCase().replace(/^NAME\s+OF\s+VESSEL\s*:\s*/,'').replace(/^M\s*[/\.]?\s*[VT]\.?\s+/,'').replace(/[.]/g,'').replace(/\s+/g,' ').trim();}
-export function detectProfile(cells){const found=Object.values(profiles).filter(p=>normalizeVessel(cells[p.headers.vessel_name])===p.id);if(found.length!==1)throw Error(found.length?'Ambiguous vessel identity in workbook.':'Vessel is missing or is not in the configured fleet.');return found[0];}
+export function matchesVessel(value,profile){const name=normalizeVessel(value);return !!name&&[profile.id,...(profile.aliases||[])].some(alias=>normalizeVessel(alias)===name);}
+export function detectProfile(cells){const found=Object.values(profiles).filter(p=>matchesVessel(cells[p.headers.vessel_name],p));if(found.length!==1)throw Error(found.length?'Ambiguous vessel identity in workbook.':'Vessel is missing or is not in the configured fleet.');return found[0];}
 export function selectWorkbook(workbook,convertCell){
  const found=[];
  for(const name of workbook.SheetNames){if(/iso|corrected|macro|comment/i.test(name))continue;const sheet=workbook.Sheets[name],cells={};for(const [key,c] of Object.entries(sheet)){if(key[0]!=='!')cells[key]=convertCell(c);}try{const profile=detectProfile(cells);found.push({profile,cells,sheetName:name});}catch{}}
